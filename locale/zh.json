@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "电脑操控（dsh-pc-control）",
+    "description": "让 DeepSeek 直接操控本机 Windows：截屏、窗口、真实鼠标键盘、剪贴板、UI Automation，外加系统层总控——进程启停、电源、音量亮度、服务、计划任务、注册表、环境变量、网络、已装软件、开机启动、文件操作与命令执行。7 个 pc_* 工具，由常驻 Windows PowerShell 后端承载，写操作留审计台账。"
+  }
+}

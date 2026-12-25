@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Desktop Control (dsh-pc-control)",
+    "description": "Let DeepSeek drive the local Windows machine: screenshots, windows, real mouse and keyboard injection, clipboard and UI Automation, plus a system layer covering processes, power, volume and brightness, services, scheduled tasks, registry, environment, network, installed software, startup entries, file operations and command execution. Seven pc_* tools on a resident Windows PowerShell helper, with an audit ledger for writes."
+  }
+}

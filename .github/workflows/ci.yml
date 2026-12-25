@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: JavaScript syntax
+        shell: pwsh
+        run: |
+          $files = @('index.js') + (Get-ChildItem lib -Filter *.js | ForEach-Object { 'lib/' + $_.Name })
+          foreach ($f in $files) { node --check $f; if ($LASTEXITCODE -ne 0) { exit 1 } }
+          Write-Host "checked $($files.Count) JS files"
+      - name: PowerShell AST parse and ASCII check
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem backend, test -Filter *.ps1 -File
+          $failed = 0
+          foreach ($f in $files) {
+            $bytes = [IO.File]::ReadAllBytes($f.FullName)
+            if ($bytes | Where-Object { $_ -gt 127 }) { Write-Host "NON-ASCII: $($f.Name)"; $failed++ }
+            $tokens = $null; $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errors)
+            if ($errors.Count -gt 0) { Write-Host "PARSE ERROR: $($f.Name)"; $failed++ }
+          }
+          Write-Host "checked $($files.Count) PowerShell files, failures=$failed"
+          if ($failed -gt 0) { exit 1 }

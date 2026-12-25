@@ -1,0 +1,64 @@
+{
+  "name": "dsh-pc-control",
+  "version": "0.1.0",
+  "description": "Let DeepSeek Harness drive the local Windows desktop: screen capture, window management, mouse and keyboard injection, clipboard and UI Automation — six pc_* tools backed by a resident Windows PowerShell helper.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "backend/",
+    "locale/",
+    "cordis.patch.yml",
+    "icon.svg",
+    "PROTOCOL.md",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.8 || ^0.2.0-rc.2",
+    "@deepseek-ai/schemastery": "^3.16.0"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24",
+    "dsh": ">=0.2.0-rc.2"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "computer-use",
+    "desktop-automation",
+    "ui-automation",
+    "keyboard",
+    "mouse",
+    "screenshot",
+    "windows"
+  ],
+  "author": "qiqi0126",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qiqi0126/dsh-pc-control.git"
+  },
+  "homepage": "https://github.com/qiqi0126/dsh-pc-control#readme",
+  "bugs": {
+    "url": "https://github.com/qiqi0126/dsh-pc-control/issues"
+  }
+}
