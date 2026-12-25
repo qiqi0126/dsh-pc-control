@@ -561,3 +561,11 @@ Released under the [MIT License](LICENSE). Copyright © 2026 qiqi0126.
 ### Disclaimer
 
 This plugin sends real mouse and keyboard input to the active Windows desktop and can end processes, modify the registry, delete files, start or stop services and shut down the computer — it has real system-changing capability. Users must ensure they are authorized to operate the target computer and applications and are responsible for the consequences of automated actions. The authors accept no liability for loss caused by misuse, stolen focus, permission configuration, third-party software behavior, data loss or device interruption. Validate in a test environment first, and use it only in trusted sessions on authorized computers.
+
+---
+
+## 更多项目 · More Projects
+
+**qiqi0126** 持续发布 DeepSeek Harness 插件、Windows 桌面自动化、Agent 技能与独立游戏。浏览全部项目与中英双语介绍：[github.com/qiqi0126](https://github.com/qiqi0126)
+
+**qiqi0126** keeps shipping DeepSeek Harness plugins, Windows desktop automation, agent skills and indie games. Browse every project with bilingual docs at [github.com/qiqi0126](https://github.com/qiqi0126).
